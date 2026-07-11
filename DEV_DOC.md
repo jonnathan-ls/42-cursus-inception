@@ -74,7 +74,7 @@ Isso executa os seguintes passos:
 ```bash
 docker ps
 ```
-Resultado esperado: todos os 6 containers (`nginx`, `wordpress`, `mariadb`, `adminer`, `static`, `redis`) com status **Up**.
+Resultado esperado: todos os 7 containers (`nginx`, `wordpress`, `mariadb`, `adminer`, `static`, `redis`, `ftp`) com status **Up**.
 
 ---
 

@@ -39,8 +39,6 @@ make re
 ```
 Executa `make clean` seguido de `make up`.
 
----
-
 ## Acessando o Site e o Painel de Administração
 
 ### WordPress (HTTPS)
@@ -72,6 +70,23 @@ Credenciais para o Adminer:
 http://localhost:8081
 ```
 
+### FTP
+- **Host:** `localhost`
+- **Porta:** `21`
+- **Usuário:** `ftpuser`
+- **Senha:** conteúdo de `secrets/credentials.txt`
+
+### Teste do FTP sem programar
+Você pode validar o serviço usando um cliente FTP comum, sem criar scripts.
+
+1. Abra o aplicativo Terminal.
+2. No prompt que aparecer, digite `ftp localhost` e pressione Enter.
+3. Quando o programa pedir o login, digite `ftpuser` e pressione Enter.
+4. Quando pedir a senha, digite o conteúdo de `secrets/credentials.txt` e pressione Enter.
+5. Depois da conexão, digite `ls` para ver a pasta remota.
+6. Envie qualquer arquivo que já exista na VM com `put nome-do-arquivo`.
+5. Confirme que o arquivo apareceu em `/home/${USER}/data/wordpress/`.
+
 ---
 
 ## Localizando e Gerenciando Credenciais
@@ -94,7 +109,7 @@ Todas as credenciais sensíveis são armazenadas como arquivos de texto simples 
 ```bash
 docker ps
 ```
-Você deve ver `nginx`, `wordpress`, `mariadb`, `adminer` e `static` todos com status **Up**.
+Você deve ver `nginx`, `wordpress`, `mariadb`, `adminer`, `static`, `redis` e `ftp` todos com status **Up**.
 
 ### Verificar logs dos containers
 ```bash
@@ -104,6 +119,7 @@ docker logs mariadb
 docker logs adminer
 docker logs static
 docker logs redis
+docker logs ftp
 ```
 
 ### Verificar status do Redis Cache

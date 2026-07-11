@@ -13,6 +13,7 @@ A stack é composta por:
 - **Adminer** *(bônus)* — Ferramenta leve de administração de banco de dados na porta 8080
 - **Site Estático** *(bônus)* — Página HTML simples na porta 8081
 - **Redis** *(bônus)* — Cache em memória para o WordPress na porta 6379 (rede interna)
+- **FTP** *(bônus)* — Acesso ao volume do WordPress via porta 21 e portas passivas 30000-30009
 
 Todos os serviços rodam em containers próprios, se comunicam por uma rede bridge dedicada do Docker e persistem dados via bind mounts no host.
 
@@ -40,7 +41,7 @@ Todos os serviços rodam em containers próprios, se comunicam por uma rede brid
 | Adminer | `http://localhost:8080` |
 | Site Estático | `http://localhost:8081` |
 | Redis | Porta 6379 (rede interna apenas) |
-| FTP | Porta 21 (rede interna apenas) |
+| FTP | Porta 21 + portas passivas 30000-30009 |
 
 ### Parando
 ```bash

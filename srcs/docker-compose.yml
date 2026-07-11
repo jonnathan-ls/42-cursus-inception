@@ -121,4 +121,10 @@ services:
       - "30000-30009:30000-30009"
     networks:
       - inception
+    volumes:
+      - wordpress_data:/var/www/html
+    secrets:
+      - credentials
+    env_file:
+      - .env
     restart: unless-stopped
