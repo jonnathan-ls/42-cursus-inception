@@ -56,4 +56,4 @@ fi
 mkdir -p /run/php
 
 # Inicia o php-fpm em foreground (PID 1)
-exec php-fpm7.4 -F
+exec php-fpm8.2 -F
