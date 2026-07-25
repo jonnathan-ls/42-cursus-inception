@@ -47,20 +47,24 @@ Executa `make clean` seguido de `make up`.
 Abra o navegador e acesse:
 
 ```
-https://${USER}.42.fr
+open https://${USER}.42.fr
 ```
 Como o certificado é autoassinado, o navegador vai mostrar um aviso. Clique em **Avançado** → **Prosseguir** (ou equivalente) para continuar.
 
 ### Painel de Administração do WordPress
 
 ```
-https://${USER}.42.fr/wp-admin
+open https://${USER}.42.fr/wp-admin
 ```
+
+Credenciais de login do WordPress:
+- **Usuário:** `${USER}`
+- **Senha:** conteúdo de `secrets/credentials.txt`
 
 ### Adminer (Ferramenta de Banco de Dados)
 
 ```
-http://localhost:8080
+open http://localhost:8080
 ```
 
 Credenciais para o Adminer:
@@ -72,33 +76,35 @@ Credenciais para o Adminer:
 
 ### Site Estático
 ```
-http://localhost:8081
+open http://localhost:8081
 ```
 
 ### FTP
 
 - **Host:** `localhost`
 - **Porta:** `21`
-- **Usuário:** `ftpuser`
+- **Usuário:** `${USER}`
 - **Senha:** conteúdo de `secrets/credentials.txt`
 
 ### Testar FTP via Terminal
 
 Você pode validar o serviço usando um cliente FTP comum, sem criar scripts.
 
-1. Abra o aplicativo Terminal.
+1. Abra o Terminal.
 2. No prompt que aparecer, digite `ftp localhost` e pressione Enter.
-3. Quando o programa pedir o login, digite `ftpuser` e pressione Enter.
+3. Quando o programa pedir o login, digite `${USER}` e pressione Enter.
 4. Quando pedir a senha, digite o conteúdo de `secrets/credentials.txt` e pressione Enter.
 5. Depois da conexão, digite `ls` para ver a pasta remota.
-6. Envie qualquer arquivo que já exista na VM com `put nome-do-arquivo`.
-5. Confirme que o arquivo apareceu em `/home/${USER}/data/wordpress/`.
+6. Envie qualquer arquivo existente na pasta local a qual executou o comando `ftp` Ex: `put Makefile` (caso tenha executado na raiz).
+7. Abra o gerenciador de arquivos `nautilus /home/${USER}/data/wordpress/` para confirmar que o arquivo apareceu.
 
 ---
 
 ## Localizando e Gerenciando Credenciais
 
-Todas as credenciais sensíveis são armazenadas como arquivos de texto simples dentro do diretório `secrets/` na raiz do projeto. Esses arquivos são ignorados pelo Git por segurança.
+Todas as credenciais sensíveis são armazenadas como arquivos de texto simples dentro do diretório `secrets/` na raiz do projeto. 
+
+> Os arquivos são ignorados pelo Git por segurança.
 
 | Arquivo | Propósito |
 |---|---|

@@ -6,7 +6,6 @@
 
 - Docker Engine (>= 20.10) e Docker Compose (>= 2.0)
 - `make`
-- `openssl` (para gerar certificados TLS autoassinados)
 - Uma conta de usuário com privilégios no Docker (ou adicione seu usuário ao grupo `docker`)
 
 ### 2. Clonar o Repositório
@@ -34,7 +33,7 @@ sudo sh -c 'echo "127.0.0.1 ${USER}.42.fr" >> /etc/hosts'
 
 Na primeira execução, o make irá solicitar as senhas para criar os arquivos de secret.
 
-Você também pode criá-los manualmente, criando o diretório `secrets/` e os arquivos necessários:
+Se preferir fazer manualmente, crie o diretório `secrets/` e os arquivos necessários:
 
 ```bash
 mkdir -p secrets
@@ -126,7 +125,7 @@ docker volume inspect srcs_wordpress_data
 # Listar todos os volumes
 docker volume ls
 
-# Remover volumes não utilizados (cuidado!)
+# Remover volumes não utilizados
 docker volume prune
 ```
 
