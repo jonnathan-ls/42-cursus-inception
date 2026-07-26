@@ -25,5 +25,10 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY '${db_root_password}';
 FLUSH PRIVILEGES;
 EOF
 
+echo "✅ MariaDB Setup Complete"
+echo "Configured MariaDB to listen on port ${MARIADB_INTERNAL_PORT:-3306}"
+echo "Database: ${MYSQL_DATABASE}"
+echo "User: ${MYSQL_USER}" 
+echo "Starting MariaDB server..."
 # Inicia o mariadbd em foreground (PID 1)
-exec mariadbd --bind-address=0.0.0.0 --user=mysql --datadir=/var/lib/mysql
+exec mariadbd --bind-address=0.0.0.0 --port=${MARIADB_INTERNAL_PORT} --user=mysql --datadir=/var/lib/mysql

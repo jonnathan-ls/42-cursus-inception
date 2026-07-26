@@ -8,6 +8,6 @@ COPY tools/init_db.sh /usr/local/bin/
 
 RUN chmod +x /usr/local/bin/init_db.sh
 
-EXPOSE 3306
+EXPOSE ${MARIADB_INTERNAL_PORT}
 
 ENTRYPOINT ["init_db.sh"]

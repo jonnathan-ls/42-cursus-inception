@@ -29,6 +29,6 @@ RUN chmod +x /usr/local/bin/init_wp.sh
 
 WORKDIR /var/www/html
 
-EXPOSE 9000
+EXPOSE ${WORDPRESS_INTERNAL_PORT}
 
 ENTRYPOINT ["init_wp.sh"]

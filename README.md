@@ -10,13 +10,14 @@ O desafio é construir do zero uma infraestrutura web completamente containeriza
 
 A stack é composta por:
 
-- **NGINX** — Reverse proxy com TLSv1.2/1.3, ponto único de entrada na porta 443
+- **NGINX** — Reverse proxy com TLSv1.2/1.3, ponto único de entrada na porta ${NGINX_EXTERNAL_PORT}
 - **WordPress + PHP-FPM** — Sistema de gerenciamento de conteúdo conectado ao MariaDB
 - **MariaDB** — Banco de dados relacional para o WordPress
-- **Adminer** *(bônus)* — Ferramenta leve de administração de banco de dados na porta 8080
-- **Site Estático** *(bônus)* — Página HTML simples na porta 8081
+- **Adminer** *(bônus)* — Ferramenta leve de administração de banco de dados na porta ${ADMINER_EXTERNAL_PORT}
+- **Site Estático** *(bônus)* — Página HTML simples na porta ${STATIC_SITE_EXTERNAL_PORT}
 - **Redis** *(bônus)* — Cache em memória para o WordPress na porta 6379 (rede interna)
-- **FTP** *(bônus)* — Acesso ao volume do WordPress via porta 21 e portas passivas 30000-30009
+- **FTP** *(bônus)* — Acesso ao volume do WordPress via porta ${FTP_EXTERNAL_PORT} e portas passivas 30000-30009
+- **Dashboard** *(bônus)* — Monitor de status dos serviços via rede Docker na porta ${DASHBOARD_EXTERNAL_PORT}
 
 Todos os serviços rodam em containers próprios, se comunicam por uma rede bridge dedicada do Docker e persistem dados via bind mounts no host.
 
@@ -40,10 +41,11 @@ Todos os serviços rodam em containers próprios, se comunicam por uma rede brid
 | Serviço | URL |
 |---|---|
 | WordPress (HTTPS) | `https://${USER}.42.fr` |
-| Adminer | `http://localhost:8080` |
-| Site Estático | `http://localhost:8081` |
+| Adminer | `http://localhost:9090` |
+| Site Estático | `http://localhost:3000` |
 | Redis | Porta 6379 (rede interna apenas) |
 | FTP | Porta 21 + portas passivas 30000-30009 |
+| Dashboard | `http://localhost:9000` |
 
 ### Parando
 

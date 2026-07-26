@@ -97,8 +97,10 @@ SELECT * FROM <table>;
 ### Adminer (Ferramenta de Banco de Dados)
 
 ```
-open http://${USER}.42.fr:8080
+open http://${USER}.42.fr:<PORT>
 ```
+
+> Trocar <PORT> pelo valor de ${ADMINER_EXTERNAL_PORT}
 
 Credenciais para o Adminer:
 - **Sistema:** MySQL
@@ -109,8 +111,10 @@ Credenciais para o Adminer:
 
 ### Site Estático
 ```
-open http://${USER}.42.fr:8081
+open http://${USER}.42.fr:<PORT>
 ```
+
+> Trocar <PORT> pelo valor de ${STATIC_SITE_EXTERNAL_PORT}
 
 ### FTP
 
@@ -146,6 +150,30 @@ O resultado deve mostrar `Status: Connected`.
 docker exec redis redis-cli dbsize
 ```
 Deve retornar um número maior que zero se o cache estiver funcionando.
+
+### Dashboard de Monitoramento
+
+```
+open http://${USER}.42.fr:<PORT>
+```
+
+> Trocar <PORT> pelo valor de ${DASHBOARD_EXTERNAL_PORT}
+
+Caso um serviço esteja inativo, o dashboard mostrará o status como **DOWN**.
+
+Para validar o comportamento, pare algum container, por exemplo:
+
+```bash
+docker stop static
+```
+
+A pagina do dashboard deve atualizar e mostrar o status do serviço como **DOWN**.
+
+> Para reiniciar o serviço, execute:
+
+```bash
+docker start static
+```
 
 ## Verificando se os Serviços Estão Rodando Corretamente
 

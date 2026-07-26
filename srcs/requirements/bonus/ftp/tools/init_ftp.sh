@@ -25,4 +25,7 @@ export FTP_INTERNAL_PORT="${FTP_INTERNAL_PORT:-21}"
 envsubst '$FTP_INTERNAL_PORT' < /etc/vsftpd.conf > /tmp/vsftpd.conf
 mv /tmp/vsftpd.conf /etc/vsftpd.conf
 
+echo "✅ FTP Setup Complete"
+echo "Configured FTP to listen on port ${FTP_INTERNAL_PORT}"
+echo "Starting FTP server..."
 exec /usr/sbin/vsftpd /etc/vsftpd.conf

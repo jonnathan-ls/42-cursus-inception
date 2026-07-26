@@ -22,7 +22,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 
     # Configura Redis no wp-config.php
     wp config set WP_REDIS_HOST redis --allow-root
-    wp config set WP_REDIS_PORT 6379 --allow-root
+    wp config set WP_REDIS_PORT ${REDIS_INTERNAL_PORT} --allow-root
 
     # Instala e ativa o plugin Redis Object Cache
     wp plugin install redis-cache --activate --allow-root
@@ -48,12 +48,20 @@ fi
 
 # Garante que o Redis Object Cache esteja habilitado (útil em reinicios)
 if ! wp redis status --allow-root 2>/dev/null | grep -q "Status: Connected"; then
+    # Remove object-cache.php se existir e conexão falhou
+    rm -f /var/www/html/wp-content/object-cache.php
     wp plugin install redis-cache --activate --allow-root 2>/dev/null || true
     wp redis enable --allow-root 2>/dev/null || true
 fi
 
 # Cria diretório para o PID do php-fpm
 mkdir -p /run/php
+
+echo "✅ WordPress Setup Complete"
+echo "Configured WordPress with the following settings:"
+echo "Database: ${MYSQL_DATABASE}"
+echo "User: ${MYSQL_USER}"
+echo "Starting WordPress..."
 
 # Inicia o php-fpm em foreground (PID 1)
 exec php-fpm8.2 -F
