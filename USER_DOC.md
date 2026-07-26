@@ -7,10 +7,11 @@
 | **NGINX** | Reverse proxy HTTPS e servidor de arquivos estáticos | `https://${USER}.42.fr` (porta 443) |
 | **WordPress** | Sistema de gerenciamento de conteúdo (PHP-FPM) | Via NGINX em HTTPS |
 | **MariaDB** | Banco de dados compatível com MySQL para o WordPress | Apenas internamente (porta 3306) |
-| **Adminer** *(bônus)* | Ferramenta web de administração de banco de dados | `http://localhost:8080` |
-| **Site Estático** *(bônus)* | Página de showcase em HTML | `http://localhost:8081` |
+| **Adminer** *(bônus)* | Ferramenta web de administração de banco de dados | `https://${USER}.42.fr/adminer` |
+| **Site Estático** *(bônus)* | Página de showcase em HTML | `https://${USER}.42.fr/static` |
 | **Redis** *(bônus)* | Cache em memória para o WordPress | Apenas internamente (porta 6379) |
 | **FTP** *(bônus)* | Servidor FTP para upload de arquivos | `ftp://localhost:21` |
+| **Dashboard** *(bônus)* | Monitor de status dos serviços | `https://${USER}.42.fr/dashboard` |
 
 ---
 
@@ -97,10 +98,8 @@ SELECT * FROM <table>;
 ### Adminer (Ferramenta de Banco de Dados)
 
 ```
-open http://${USER}.42.fr:<PORT>
+open https://${USER}.42.fr/adminer
 ```
-
-> Trocar <PORT> pelo valor de ${ADMINER_EXTERNAL_PORT}
 
 Credenciais para o Adminer:
 - **Sistema:** MySQL
@@ -111,10 +110,8 @@ Credenciais para o Adminer:
 
 ### Site Estático
 ```
-open http://${USER}.42.fr:<PORT>
+open https://${USER}.42.fr/static
 ```
-
-> Trocar <PORT> pelo valor de ${STATIC_SITE_EXTERNAL_PORT}
 
 ### FTP
 
@@ -154,10 +151,8 @@ Deve retornar um número maior que zero se o cache estiver funcionando.
 ### Dashboard de Monitoramento
 
 ```
-open http://${USER}.42.fr:<PORT>
+open https://${USER}.42.fr/dashboard
 ```
-
-> Trocar <PORT> pelo valor de ${DASHBOARD_EXTERNAL_PORT}
 
 Caso um serviço esteja inativo, o dashboard mostrará o status como **DOWN**.
 
@@ -212,11 +207,14 @@ docker logs ftp
 # WordPress HTTPS
 curl -k -I https://${USER}.42.fr
 
-# Adminer
-curl -I http://${USER}:8080
+# Adminer HTTPS
+curl -k -I https://${USER}.42.fr/adminer/
 
-# Site estático
-curl -I http://${USER}:8081
+# Site estático HTTPS
+curl -k -I https://${USER}.42.fr/static/
+
+# Dashboard HTTPS
+curl -k -I https://${USER}.42.fr/dashboard/
 ```
 
 ### Verificar dados persistentes no host

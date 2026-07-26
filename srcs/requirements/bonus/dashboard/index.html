@@ -27,7 +27,7 @@
     </div>
     <script>
         function load() {
-            fetch('/api/status')
+            fetch('api/status')
                 .then(r => r.json())
                 .then(data => {
                     document.getElementById('list').innerHTML = data.services.map(s => `

@@ -76,6 +76,9 @@ services:
       - .env
     depends_on:
       - wordpress
+      - adminer
+      - static
+      - dashboard
     restart: unless-stopped
 
   adminer:
@@ -85,8 +88,6 @@ services:
     container_name: adminer
     env_file:
       - .env
-    ports:
-      - "${ADMINER_EXTERNAL_PORT}:${ADMINER_INTERNAL_PORT}"
     networks:
       - inception
     depends_on:
@@ -100,8 +101,6 @@ services:
     container_name: static
     env_file:
       - .env
-    ports:
-      - "${STATIC_EXTERNAL_PORT}:${STATIC_INTERNAL_PORT}"
     networks:
       - inception
     restart: unless-stopped
@@ -140,8 +139,6 @@ services:
       context: ./requirements/bonus/dashboard
       dockerfile: Dockerfile
     container_name: dashboard
-    ports:
-      - "${DASHBOARD_EXTERNAL_PORT}:${DASHBOARD_INTERNAL_PORT}"
     networks:
       - inception
     env_file:
