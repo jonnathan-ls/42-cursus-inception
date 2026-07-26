@@ -51,6 +51,22 @@ open https://${USER}.42.fr
 ```
 Como o certificado é autoassinado, o navegador vai mostrar um aviso. Clique em **Avançado** → **Prosseguir** (ou equivalente) para continuar.
 
+### Certificado SSL Autoassinado
+
+Para validar o certificado SSL autoassinado, você pode usar o comando `openssl`:
+
+```bash
+openssl s_client -connect ${USER}.42.fr:443 -servername ${USER}.42.fr | grep TLS
+```
+
+Ou via `curl`:
+
+```bash
+curl -vk https://${USER}.42.fr | grep TLS
+```
+
+Ou via navegador, clicando no cadeado na barra de endereço e visualizando os detalhes do certificado.
+
 ### Painel de Administração do WordPress
 
 ```
@@ -61,10 +77,27 @@ Credenciais de login do WordPress:
 - **Usuário:** `${USER}`
 - **Senha:** conteúdo de `secrets/credentials.txt`
 
+### Banco de Dados MariaDB
+
+Validar se os dados estão sendo persistidos no MariaDB:
+
+```bash
+docker exec -it wordpress wp db cli --allow-root
+```
+
+Para listar bancos de dados, tabelas e verificar conteúdo:
+
+```sql
+SHOW DATABASES;
+USE wordpress;
+SHOW TABLES;
+SELECT * FROM <table>;
+```
+
 ### Adminer (Ferramenta de Banco de Dados)
 
 ```
-open http://localhost:8080
+open http://${USER}.42.fr:8080
 ```
 
 Credenciais para o Adminer:
@@ -76,7 +109,7 @@ Credenciais para o Adminer:
 
 ### Site Estático
 ```
-open http://localhost:8081
+open http://${USER}.42.fr:8081
 ```
 
 ### FTP
@@ -86,37 +119,47 @@ open http://localhost:8081
 - **Usuário:** `${USER}`
 - **Senha:** conteúdo de `secrets/credentials.txt`
 
-### Testar FTP via Terminal
+### Validar FTP via Terminal
 
-Você pode validar o serviço usando um cliente FTP comum, sem criar scripts.
+Para validar o serviço usando um cliente FTP comum:
 
 1. Abra o Terminal.
-2. No prompt que aparecer, digite `ftp localhost` e pressione Enter.
-3. Quando o programa pedir o login, digite `${USER}` e pressione Enter.
-4. Quando pedir a senha, digite o conteúdo de `secrets/credentials.txt` e pressione Enter.
+2. Digite `ftp localhost` e pressione Enter.
+3. Digite `${USER}` e pressione Enter.
+4. Digite o conteúdo de `secrets/credentials.txt`.
 5. Depois da conexão, digite `ls` para ver a pasta remota.
 6. Envie qualquer arquivo existente na pasta local a qual executou o comando `ftp` Ex: `put Makefile` (caso tenha executado na raiz).
 7. Abra o gerenciador de arquivos `nautilus /home/${USER}/data/wordpress/` para confirmar que o arquivo apareceu.
 
 ---
 
-## Localizando e Gerenciando Credenciais
+### Validar Cache Redis
 
-Todas as credenciais sensíveis são armazenadas como arquivos de texto simples dentro do diretório `secrets/` na raiz do projeto. 
+```bash
+# Verifica se o WordPress está conectado ao Redis
+docker exec wordpress wp redis status --allow-root
+```
+O resultado deve mostrar `Status: Connected` e `Ping: PONG`.
 
-> Os arquivos são ignorados pelo Git por segurança.
-
-| Arquivo | Propósito |
-|---|---|
-| `secrets/db_password.txt` | Senha do usuário do MariaDB (usada pelo WordPress e Adminer) |
-| `secrets/db_root_password.txt` | Senha de root do MariaDB |
-| `secrets/credentials.txt` | Senha do usuário administrador do WordPress |
-
----
+```bash
+# Conta quantas chaves o WordPress gravou no Redis
+docker exec redis redis-cli dbsize
+```
+Deve retornar um número maior que zero se o cache estiver funcionando.
 
 ## Verificando se os Serviços Estão Rodando Corretamente
 
 ### Listar containers em execução
+
+Com docker compose:
+
+> Deve estar dentro da pasta `srcs` para executar o comando abaixo.
+
+```bash
+docker-compose ps
+```
+
+Ou diretamente via docker:
 
 ```bash
 docker ps
@@ -135,20 +178,6 @@ docker logs redis
 docker logs ftp
 ```
 
-### Verificar status do Redis Cache
-
-```bash
-# Verifica se o WordPress está conectado ao Redis
-docker exec wordpress wp redis status --allow-root
-```
-O resultado deve mostrar `Status: Connected` e `Ping: PONG`.
-
-```bash
-# Conta quantas chaves o WordPress gravou no Redis
-docker exec redis redis-cli dbsize
-```
-Deve retornar um número maior que zero se o cache estiver funcionando.
-
 ### Testar endpoints com curl
 
 ```bash
@@ -156,13 +185,11 @@ Deve retornar um número maior que zero se o cache estiver funcionando.
 curl -k -I https://${USER}.42.fr
 
 # Adminer
-curl -I http://localhost:8080
+curl -I http://${USER}:8080
 
 # Site estático
-curl -I http://localhost:8081
+curl -I http://${USER}:8081
 ```
-
-Todos devem retornar o status HTTP `200` (ou `302` para redirecionamentos do WordPress).
 
 ### Verificar dados persistentes no host
 
