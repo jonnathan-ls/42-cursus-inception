@@ -67,7 +67,7 @@ services:
       dockerfile: Dockerfile
     container_name: nginx
     ports:
-      - "443:443"
+      - "${NGINX_EXTERNAL_PORT}:${NGINX_INTERNAL_PORT}"
     networks:
       - inception
     volumes:
@@ -83,8 +83,10 @@ services:
       context: ./requirements/bonus/adminer
       dockerfile: Dockerfile
     container_name: adminer
+    env_file:
+      - .env
     ports:
-      - "8080:8080"
+      - "${ADMINER_EXTERNAL_PORT}:${ADMINER_INTERNAL_PORT}"
     networks:
       - inception
     depends_on:
@@ -96,8 +98,10 @@ services:
       context: ./requirements/bonus/static
       dockerfile: Dockerfile
     container_name: static
+    env_file:
+      - .env
     ports:
-      - "8081:8081"
+      - "${STATIC_EXTERNAL_PORT}:${STATIC_INTERNAL_PORT}"
     networks:
       - inception
     restart: unless-stopped
@@ -117,7 +121,7 @@ services:
       dockerfile: Dockerfile
     container_name: ftp
     ports:
-      - "21:21"
+      - "${FTP_EXTERNAL_PORT}:${FTP_INTERNAL_PORT}"
       - "30000-30009:30000-30009"
     networks:
       - inception

@@ -20,4 +20,9 @@ mkdir -p /var/run/vsftpd/empty "${FTP_ROOT}"
 chown -R "${FTP_USER}:${FTP_USER}" "${FTP_ROOT}"
 chmod -R 755 "${FTP_ROOT}"
 
+export FTP_INTERNAL_PORT="${FTP_INTERNAL_PORT:-21}"
+
+envsubst '$FTP_INTERNAL_PORT' < /etc/vsftpd.conf > /tmp/vsftpd.conf
+mv /tmp/vsftpd.conf /etc/vsftpd.conf
+
 exec /usr/sbin/vsftpd /etc/vsftpd.conf

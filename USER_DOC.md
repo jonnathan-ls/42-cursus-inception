@@ -139,7 +139,7 @@ Para validar o serviço usando um cliente FTP comum:
 # Verifica se o WordPress está conectado ao Redis
 docker exec wordpress wp redis status --allow-root
 ```
-O resultado deve mostrar `Status: Connected` e `Ping: PONG`.
+O resultado deve mostrar `Status: Connected`.
 
 ```bash
 # Conta quantas chaves o WordPress gravou no Redis
