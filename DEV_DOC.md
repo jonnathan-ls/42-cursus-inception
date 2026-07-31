@@ -78,7 +78,7 @@ Isso executa os seguintes passos:
 ```bash
 docker ps
 ```
-Resultado esperado: todos os 7 containers (`nginx`, `wordpress`, `mariadb`, `adminer`, `static`, `redis`, `ftp`) com status **Up**.
+Resultado esperado: todos os 8 containers (`nginx`, `wordpress`, `mariadb`, `adminer`, `static`, `redis`, `ftp`, `dashboard`) com status **Up**.
 
 ---
 
@@ -186,10 +186,10 @@ ls /home/$USER/data/wordpress
 
 ## Referência do Makefile
 
-| Target | Descrição |
-|---|---|
-| `make` ou `make up` | Configura hosts, cria diretórios, compila imagens, inicia todos os containers |
-| `make down` | Para e remove os containers (os dados persistem) |
-| `make clean` | Para containers, remove volumes, remove imagens e deleta os diretórios de dados no host |
-| `make re` | Executa `make clean` seguido de `make up` |
-| `make setup` | Adiciona o domínio em `/etc/hosts` |
+| Target                | Descrição                                                                                |
+|-----------------------|------------------------------------------------------------------------------------------|
+| `make` ou `make up`   | Configura hosts, cria diretórios, compila imagens, inicia todos os containers            |
+| `make down`           | Para e remove os containers (os dados persistem)                                         |
+| `make clean`          | Para containers, remove volumes, remove imagens e deleta os diretórios de dados no host  |
+| `make re`             | Executa `make clean` seguido de `make up`                                                |
+| `make setup`          | Adiciona o domínio em `/etc/hosts`                                                       |

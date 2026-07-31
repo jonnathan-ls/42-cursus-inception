@@ -38,14 +38,14 @@ Todos os serviços rodam em containers próprios, se comunicam por uma rede brid
 
 ### Acessando os Serviços
 
-| Serviço           | URL                                    |
-| ----------------- | -------------------------------------- |
-| WordPress (HTTPS) | `https://${USER}.42.fr`                |
-| Adminer           | `https://${USER}.42.fr/adminer`        |
-| Site Estático     | `https://${USER}.42.fr/static`         |
-| Redis             | Porta 6379 (rede interna apenas)       |
-| FTP               | Porta 21 + portas passivas 30000-30009 |
-| Dashboard         | `https://${USER}.42.fr/dashboard`      |
+| Serviço           | URL                                                      |
+| ----------------- | -------------------------------------------------------- |
+| WordPress (HTTPS) | `https://${USER}.42.fr`                                  |
+| Adminer           | `https://${USER}.42.fr/adminer`                          |
+| Site Estático     | `https://${USER}.42.fr/static`                           |
+| Redis             | Porta ${REDIS_EXTERNAL_PORT} (rede interna apenas)       |
+| FTP               | Porta ${FTP_EXTERNAL_PORT} + portas passivas 30000-30009 |
+| Dashboard         | `https://${USER}.42.fr/dashboard`                        |
 
 ### Parando
 
@@ -70,7 +70,7 @@ A IA foi utilizada para auxiliar em:
 
 - Revisão dos Dockerfiles e scripts de inicialização
 - Estudo e entendimento de conceitos de Docker como networking, volumes e secrets
-- Depuração de problemas de startup dos containers (permissões, rede, gerenciamento de processos)
+- Depuração de problemas durante o desenvolvimento (permissões, rede, gerenciamento de processos)
 
 ---
 
@@ -111,6 +111,8 @@ Neste projeto, **variáveis de ambiente** (via `.env`) armazenam dados não-sens
 | **DNS**                | Docker provê resolução automática de DNS entre containers pelo nome do serviço               | Sem DNS automático container-para-container                           |
 | **Conflitos de Porta** | Containers podem usar a mesma porta interna; apenas a porta publicada no host deve ser única | Compartilhamento direto de portas com o host; conflitos são imediatos |
 | **Segurança**          | Mais seguro; tráfego é NATado e controlável                                                  | Menos isolado; container tem acesso total às interfaces do host       |
+
+> NATado é o processo de traduzir endereços IP de uma rede privada para um endereço IP público.
 
 Este projeto usa uma **rede bridge dedicada (`inception`)** para que os containers se comuniquem de forma segura pelo nome do serviço (`mariadb`, `wordpress`, `nginx`, etc.) sem expor portas desnecessárias no host.
 

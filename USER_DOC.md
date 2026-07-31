@@ -1,17 +1,17 @@
 # Documentação do Usuário
 
-## Serviços Fornecidos pela Stack
+## Serviços Fornecidos
 
-| Serviço | Função | Acesso |
-|---|---|---|
-| **NGINX** | Reverse proxy HTTPS e servidor de arquivos estáticos | `https://${USER}.42.fr` (porta 443) |
-| **WordPress** | Sistema de gerenciamento de conteúdo (PHP-FPM) | Via NGINX em HTTPS |
-| **MariaDB** | Banco de dados compatível com MySQL para o WordPress | Apenas internamente (porta 3306) |
-| **Adminer** *(bônus)* | Ferramenta web de administração de banco de dados | `https://${USER}.42.fr/adminer` |
-| **Site Estático** *(bônus)* | Página de showcase em HTML | `https://${USER}.42.fr/static` |
-| **Redis** *(bônus)* | Cache em memória para o WordPress | Apenas internamente (porta 6379) |
-| **FTP** *(bônus)* | Servidor FTP para upload de arquivos | `ftp://localhost:21` |
-| **Dashboard** *(bônus)* | Monitor de status dos serviços | `https://${USER}.42.fr/dashboard` |
+| Serviço                     | Função                                               | Acesso                                   |
+|-----------------------------|------------------------------------------------------|------------------------------------------|
+| **NGINX**                   | Reverse proxy HTTPS e servidor de arquivos estáticos | `https://${USER}.42.fr`                  |
+| **WordPress**               | Sistema de gerenciamento de conteúdo (PHP-FPM)       | Via NGINX em HTTPS                       |
+| **MariaDB**                 | Banco de dados compatível com MySQL para o WordPress | Apenas internamente                      |
+| **Adminer** *(bônus)*       | Ferramenta web de administração de banco de dados    | `https://${USER}.42.fr/adminer`          |
+| **Site Estático** *(bônus)* | Página de showcase em HTML                           | `https://${USER}.42.fr/static`           |
+| **Redis** *(bônus)*         | Cache em memória para o WordPress                    | Apenas internamente                      |
+| **FTP** *(bônus)*           | Servidor FTP para upload de arquivos                 | `ftp://localhost:21`                     |
+| **Dashboard** *(bônus)*     | Monitor de status dos serviços                       | `https://${USER}.42.fr/dashboard`        |
 
 ---
 
@@ -86,6 +86,9 @@ Validar se os dados estão sendo persistidos no MariaDB:
 docker exec -it wordpress wp db cli --allow-root
 ```
 
+> com wp db cli, inicia o shell diretamente com as credenciais do banco de dados configuradas.
+> Acessando diretamente: `docker exec -it mariadb mysql -u root -p` (precisa digitar a senha)
+
 Para listar bancos de dados, tabelas e verificar conteúdo:
 
 ```sql
@@ -147,6 +150,18 @@ O resultado deve mostrar `Status: Connected`.
 docker exec redis redis-cli dbsize
 ```
 Deve retornar um número maior que zero se o cache estiver funcionando.
+
+Também é possível acessar o shell do Redis diretamente:
+```bash
+docker exec -it redis redis-cli
+```
+
+Comandos dentro do shell do Redis:
+
+- `ping` - Verifica se o Redis está respondendo
+- `dbsize` - Conta quantas chaves existem no banco
+- `keys *` - Lista todas as chaves
+- `info` - Mostra informações detalhadas do Redis
 
 ### Dashboard de Monitoramento
 
